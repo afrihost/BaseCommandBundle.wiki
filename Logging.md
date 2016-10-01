@@ -60,7 +60,7 @@ protected function execute(InputInterface $input, OutputInterface $output)
 ```
 The idea is that once this code becomes stable, the `setLogLevel()` line can be removed so that only the exception messages are logged. The entries that are logged at *INFO* verbosity can be left in the code so that if the extra verbosity is ever needed again to debug, the entries can be accessed (per execution) using the [--log-level](#--log-level) parameter.
 
-This is a simple example. There is a large variety of other logging functionality detailed in the [Function Reference](Logging-FunctionReference.md) below.
+This is a simple example. There is a large variety of other logging functionality detailed in the [Function Reference](Logging-FunctionReference) below.
 
 ## Global Config 
 All the configuration options for the *Logging Enhancement* fall under the `logger` config node. As all fields 
@@ -99,7 +99,7 @@ Unless explicitly specified in the implementation of the command, the default fi
 the PHP file in which the command class is implemented with `.log.txt` appended as an extension.
 
 **For example:** if you have a command defined in `HelloWorldCommand.php` the log file will be called `HelloWorldCommand.php.log.txt` (see the
-[setLogFilename](Logging-FunctionReference.md#setlogfilename-string-logfilename-) and [setDefaultLogFilenameExtension](Logging-FunctionReference.md#setdefaultlogfileextension-string-defaultlogfileextension-) function references for more information)
+[setLogFilename](Logging-FunctionReference#setlogfilename-string-logfilename-) and [setDefaultLogFilenameExtension](Logging-FunctionReference#setdefaultlogfileextension-string-defaultlogfileextension-) function references for more information)
 
 ###### Enabled  
 Logging to file can be enabled or disabled by setting this field to *true* or *false* respectively. The default is *true*. This can be overridden on a per command basis using the [setLogToFile](#setlogtofile-bool-logtofile-) function. 
@@ -110,11 +110,11 @@ Provide the string format that the
 configured with by default when logging to file. You can also specify *null* to use the *Monolog* default of 
 `[%datetime%] %channel%.%level_name%: %message% %context% %extra%'.` . A new line character will automatically be 
 appended to the line format when logging to file. The Line Format can also be changed per command using the 
-[setFileLogLineFormat](Logging-FunctionReference.md#setfileloglineformat-string-format-) function. 
+[setFileLogLineFormat](Logging-FunctionReference#setfileloglineformat-string-format-) function. 
 
 ###### File Extension 
 The extension of the automatically generated log file name. This is not used when a specific log file name is provided 
-using the [setLogFilename](Logging-FunctionReference.md#setlogfilename-string-logfilename-) function. 
+using the [setLogFilename](Logging-FunctionReference#setlogfilename-string-logfilename-) function. 
 
 ###### Allow Line Breaks
 Configure if newline characters in log records should be outputted when logging to file by default. Stripping new lines is useful for logs parsed by machines as it means that one line corresponds to one log entry.
@@ -127,7 +127,7 @@ symfony tools (such as the [CommandTester](http://symfony.com/doc/current/cookbo
   
 ###### Enabled 
 Logging to console can be enabled or disabled by setting this field to *true* or *false* respectively. The default is 
-*true*. This can be overridden on a per command basis using the [setLogToConsole](Logging-FunctionReference.md#setlogtoconsole-bool-logtoconsole-) function. 
+*true*. This can be overridden on a per command basis using the [setLogToConsole](Logging-FunctionReference#setlogtoconsole-bool-logtoconsole-) function. 
 
 ###### Line Format
 Provide the string format that the 
@@ -135,7 +135,7 @@ Provide the string format that the
 configured with by default when logging to console. You can also specify *null* to use the *Monolog* default which is 
 `[%datetime%] %channel%.%level_name%: %message% %context% %extra%'.` . A new line character will automatically be 
 appended to the line format when logging to console. The Line Format can also be changed per command using the 
-[setConsoleLogLineFormat](Logging-FunctionReference.md#setconsoleloglineformat-string-format-) function. 
+[setConsoleLogLineFormat](Logging-FunctionReference#setconsoleloglineformat-string-format-) function. 
 
 ###### Allow Line Breaks
 Configure if newline characters in log records should be outputted when logging to console by default. Allowing new lines is useful for logs that are read by humans as it improves readability.
@@ -169,4 +169,4 @@ $ php app/console my:super:command --log-level=NOTICE
 ``` 
 
 ## What Next
-Learn more about customising logging functionality per command with the [Logging Function Reference](Logging-FunctionReference.md)
+Learn more about customising logging functionality per command with the [Logging Function Reference](Logging-FunctionReference)
