@@ -60,7 +60,7 @@ protected function execute(InputInterface $input, OutputInterface $output)
 ```
 The idea is that once this code becomes stable, the `setLogLevel()` line can be removed so that only the exception messages are logged. The entries that are logged at *INFO* verbosity can be left in the code so that if the extra verbosity is ever needed again to debug, the entries can be accessed (per execution) using the [--log-level](#--log-level) parameter.
 
-This is a simple example. There is a large variety of other logging functionality detailed in the [Function Reference](Logging-Function-Reference) below.
+This is a simple example. There is a large variety of other logging functionality detailed in the [Function Reference](Logging-Function-Reference).
 
 ## Global Config 
 All the configuration options for the *Logging Enhancement* fall under the `logger` config node. As all fields 
