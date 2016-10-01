@@ -1,9 +1,35 @@
 This page details the code interface to the Logging enhancement. These are all functions that you can call on the `BaseCommand` 
-class.
+class to customize the functionality for one specific command.
 
 Go to the [Logging](Logging.md) page for general information about this enhancement;
 
-#### `getLogger()` 
+##Table of Contents## 
+
+- [Functions](#Functions)
+    - [getLogger](#getlogger)
+    - [setLogLevel](#setloglevel-int-loglevel-)
+    - [getLogLevel](#getloglevel)
+    - [getLogLevelName](#getloglevelname)
+    - [setLogFilename](#setlogfilename-string-logfilename-)
+    - [getLogFilename](#getlogfilename-bool-fullpath--true-)
+    - [setDefaultLogFileExtension](#setdefaultlogfileextension-string-defaultlogfileextension-)
+    - [getDefaultLogFileExtension](#getdefaultlogfileextension)
+    - [setLogToConsole](#setlogtoconsole-bool-logtoconsole-)
+    - [isLogToConsole](#islogtoconsole)
+    - [setLogToFile](#setlogtofile-bool-logtofile-)
+    - [isLogToFile](#islogtofile)
+    - [setConsoleLogLineFormat](#setconsoleloglineformat-string-format-)
+    - [getConsoleLogLineFormat](#getconsoleloglineformat)
+    - [setFileLogLineFormat](#setfileloglineformat-string-format-)
+    - [getFileLogLineFormat](#getfileloglineformat)
+    - [setFileLogLineBreaks](#setfileloglinebreaks-bool-fileloglinebreaks-)
+    - [getFileLogLineBreaks](#getfileloglinebreaks)
+    - [setConsoleLogLineBreaks](#setconsoleloglinebreaks-bool-consoleloglinebreaks-)
+    - [getConsoleLogLineBreaks](#getconsoleloglinebreaks)
+- [Logging Overview](Logging.md)
+
+##Functions
+### `getLogger()` 
 **Parameters:** none  
 **Return Value:**  
 *Monolog\Logger*  
@@ -13,7 +39,7 @@ thus using the logger does not necessarily couple your code to the *Monolog* lib
 This is the primary way to access the *Monolog* logger that has been configured for your command.  
 **Availability:** After initialize
 
-#### `setLogLevel( int $logLevel )` 
+### `setLogLevel( int $logLevel )` 
 **Parameters:**
   
 - *logLevel:*  
@@ -39,7 +65,7 @@ Anytime. If used after initialize, it will result in a log record that reads `LO
 to help explain why the entire execution did not output with the same verbosity. This is helpful if you only need to increase
 the verbosity for a subsection of your code.
 
-#### `getLogLevel()` 
+### `getLogLevel()` 
 **Parameters:** none  
 **Return Value:**  
 *integer*  
@@ -49,7 +75,7 @@ See the function reference of [setLogLevel](Logging.md#setloglevel-int-loglevel-
 Get the currently configured logging verbosity.  
 **Availability:** Anytime
 
-#### `getLogLevelName()` 
+### `getLogLevelName()` 
 **Parameters:** none  
 **Return Value:**  
 *string*  
@@ -59,7 +85,7 @@ See the description of the [--log-level](Logging.md#--log-level) parameter for m
 Get the string name of the currently configured logging verbosity.  
 **Availability:** Anytime
 
-#### `setLogFilename( string $logFilename )`  
+### `setLogFilename( string $logFilename )`  
 **Parameters:**
 
 - *logFilename:*  
@@ -75,7 +101,7 @@ Provide a specific file name to log to rather than using one automatically gener
  you want one.  
 **Availability:**  Before initialize
 
-#### `getLogFilename( bool $fullPath = true )` 
+### `getLogFilename( bool $fullPath = true )` 
 **Parameters:**
 
 - *fullPath:*  
@@ -88,7 +114,7 @@ Returns the name of the file being logged to.
 If no filename is provided via [setLogFilename](#setlogfilename-string-logfilename-), the automatic
 name is only generated during initialize. Behaviour before either of these is undefined
 
-#### `setDefaultLogFileExtension( string $defaultLogFileExtension )`  
+### `setDefaultLogFileExtension( string $defaultLogFileExtension )`  
 **Parameters:**
 
 - *defaultLogFileExtension:*  
@@ -101,14 +127,14 @@ Override the extension of the automatically generated log file name for this com
 **Availability:**   
 Before initialize    
 
-#### `getDefaultLogFileExtension()` 
+### `getDefaultLogFileExtension()` 
 **Parameters:** none  
 **Return Value:**  *string*   
 **Description:**  
 Get the file extension added to the automatically generated logfile name.  
 **Availability:** Anytime     
 
-#### `setLogToConsole( bool $logToConsole )` 
+### `setLogToConsole( bool $logToConsole )` 
 **Parameters:**
 
 - *logToConsole:*  
@@ -121,14 +147,14 @@ Use this to enable or disable logging to console for this particular command. Th
 **Availability:**   
 Before initialize    
 
-#### `isLogToConsole()` 
+### `isLogToConsole()` 
 **Parameters:** none  
 **Return Value:**  *bool*  
 **Description:**  
 Whether or not logging to console is enabled for this command.    
 **Availability:** Anytime   
 
-#### `setLogToFile( bool $logToFile )` 
+### `setLogToFile( bool $logToFile )` 
 **Parameters:**
 
 - *logToConsole:*  
@@ -141,14 +167,14 @@ Use this to enable or disable logging to file for this particular command. The d
 **Availability:**   
 Before initialize    
 
-#### `isLogToFile()` 
+### `isLogToFile()` 
 **Parameters:** none  
 **Return Value:**  *bool*  
 **Description:**  
 Whether or not logging to file is enabled for this command.    
 **Availability:** Anytime  
 
-#### `setConsoleLogLineFormat( string $format )` 
+### `setConsoleLogLineFormat( string $format )` 
 **Parameters:**
 
 - *format:*
@@ -163,14 +189,14 @@ configured with when logging to console. A new line character will automatically
 **Availability:**   
 Before initialize   
  
-#### `getConsoleLogLineFormat()` 
+### `getConsoleLogLineFormat()` 
 **Parameters:** none  
 **Return Value:**  *string*  
 **Description:**  
 The format configured for the Console Log Handler's LineFormatter   
 **Availability:** Anytime   
  
-#### `setFileLogLineFormat( string $format )` 
+### `setFileLogLineFormat( string $format )` 
 **Parameters:**
 
 - *format:*
@@ -185,14 +211,14 @@ configured with when logging to file. A new line character will automatically be
 **Availability:**   
 Before initialize   
 
-#### `getFileLogLineFormat()` 
+### `getFileLogLineFormat()` 
 **Parameters:** none  
 **Return Value:**  *string*  
 **Description:**  
 The format configured for the File Log Handlers's LineFormatter   
 **Availability:** Anytime 
 
-#### `setFileLogLineBreaks( bool $fileLogLineBreaks )` 
+### `setFileLogLineBreaks( bool $fileLogLineBreaks )` 
 **Parameters:**
 
 - *fileLogLineBreaks:*
@@ -205,14 +231,14 @@ Override the default setting for striping new line characters from log entries l
 **Availability:**   
 Before initialize   
 
-#### `getFileLogLineBreaks()` 
+### `getFileLogLineBreaks()` 
 **Parameters:** none  
 **Return Value:**  *bool*  
 **Description:**  
 Whether line breaks are outputted in this command's log file   
 **Availability:** Anytime 
  
-#### `setConsoleLogLineBreaks( bool $consoleLogLineBreaks )` 
+### `setConsoleLogLineBreaks( bool $consoleLogLineBreaks )` 
 **Parameters:**
 
 - *consoleLogLineBreaks:*
@@ -225,9 +251,12 @@ Override the default setting for striping new line characters from log entries l
 **Availability:**   
 Before initialize   
 
-#### `getConsoleLogLineBreaks()` 
+### `getConsoleLogLineBreaks()` 
 **Parameters:** none  
 **Return Value:**  *bool*  
 **Description:**  
 Whether line breaks are outputted in this command's console log   
 **Availability:** Anytime 
+
+## What Next
+If you haven't checked out the overview of the [Logging Enhancement](Logging.md), now it is a good time

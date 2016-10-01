@@ -5,6 +5,24 @@ with handlers to log to your terminal and to file.
 
 As with everything else in the bundle, this is fully customizable. 
 
+## Table of Contents ##
+- [Why is this Useful?](#why-is-this-useful)
+- [Example Usage](#example-usage)
+- [Global Config](#global-config)
+    - [Handler Strategies](#handler-strategies)
+      - [File Stream](#file-stream)
+        - [Enabled](#enabled)
+        - [Line Format](#line-format)
+        - [File Extension](#file-extension)
+        - [Allow Line Breaks](#allow-line-breaks)
+      - [Console Stream](#console-stream)
+        - [Enabled](#enabled-1)
+        - [Line Format](#line-format-1)
+        - [Allow Line Breaks](#allow-line-breaks-1)
+- [Parameters](#parameters)
+  - [`--log-level`](#--log-level)
+- [Function Reference](Logging-FunctionReference.md)
+    
 ## Why is this Useful? ##
 For small projects, you could probably get away with just using Symfony's built in [logging 
 service](http://symfony.com/doc/current/cookbook/logging/monolog.html), however as your project grows, having 
@@ -44,7 +62,7 @@ The idea is that once this code becomes stable, the `setLogLevel()` line can be 
 
 This is a simple example. There is a large variety of other logging functionality detailed in the [Function Reference](Logging-FunctionReference.md) below.
 
-### Global Config 
+## Global Config 
 All the configuration options for the *Logging Enhancement* fall under the `logger` config node. As all fields 
 have 'sensible' defaults, no configuration is required to start using the bundle. These options are available should you 
 want to customise the logging functionality to your needs. The default values are shown below: 
@@ -122,12 +140,12 @@ appended to the line format when logging to console. The Line Format can also be
 ###### Allow Line Breaks
 Configure if newline characters in log records should be outputted when logging to console by default. Allowing new lines is useful for logs that are read by humans as it improves readability.
 
-### Parameters 
+## Parameters 
 Sometimes you have a need to change the logging configuration for a single execution of a command. In the case of 
 logging, this is most common when trying to debug a failure that results from a particular situation. There is thus a 
 parameter to change the log level for a single execution to assist with this. 
 
-#### `--log-level` 
+### `--log-level` 
 The logging verbosity of a single execution can be changed by providing this parameter. It takes a string value that 
 must correspond to one of *Monolog's* string names for the RFC 5424 log levels. For reference these are: 
 
@@ -149,3 +167,6 @@ Here is an example of changing the log level to NOTICE for a single execution
 ```SHELL 
 $ php app/console my:super:command --log-level=NOTICE 
 ``` 
+
+## What Next
+Learn more about customising logging functionality per command with the [Logging Function Reference](Logging-FunctionReference.md)
