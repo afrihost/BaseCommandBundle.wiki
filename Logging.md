@@ -21,7 +21,7 @@ As with everything else in the bundle, this is fully customizable.
         - [Allow Line Breaks](#allow-line-breaks-1)
 - [Parameters](#parameters)
   - [`--log-level`](#--log-level)
-- [Function Reference](wiki/Logging-FunctionReference)
+- [Function Reference](Logging-FunctionReference)
     
 ## Why is this Useful? ##
 For small projects, you could probably get away with just using Symfony's built in [logging 
