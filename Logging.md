@@ -88,7 +88,7 @@ There are currently two Monolog LogHandlers that are automatically configured by
 2. Console Stream 
 
 Both handlers will log at WARNING verbosity by default. This can be overridden per command using the 
-[setLogLevel](Logging-FunctionReference.md#setloglevel-int-loglevel-) function or at runtime using the [--log-level](#--log-level) parameter. 
+[setLogLevel](Logging-FunctionReference#setloglevel-int-loglevel-) function or at runtime using the [--log-level](#--log-level) parameter. 
  
 ##### File Stream  
 This handler will output log records to a log file. The file will be created in the default [Log 
